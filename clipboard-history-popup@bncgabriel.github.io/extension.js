@@ -286,9 +286,11 @@ export default class ClipboardHistoryPopupExtension extends Extension {
         this._targetWindow = global.display.focus_window;
         let popup = null;
         try {
+            const whitesur = this._settings.get_string('style') === 'whitesur';
             popup = new ClipboardPopup(this._store, {
-                iconsDir: `${this.path}/icons`,
+                iconsDir: whitesur ? `${this.path}/icons/whitesur` : `${this.path}/icons`,
                 dark: this._isDark(),
+                whitesur,
                 keyboard: this._settings.get_boolean('keyboard-shortcuts'),
                 onPaste: item => this._pasteItem(item),
                 onClosed: () => {

@@ -226,3 +226,309 @@
 .cbw-light .cbw-confirm-btn.cbw-confirm-danger:hover { background-color: #b12719; }
 .cbw-dark .cbw-confirm-btn.cbw-confirm-danger { background-color: rgba(255, 99, 99, 0.85); border-color: transparent; color: #1b1b1b; }
 .cbw-dark .cbw-confirm-btn.cbw-confirm-danger:hover { background-color: rgba(255, 99, 99, 1); }
+
+
+/* ==========================================================================
+ * WhiteSur theme (optional, off by default)
+ * Enabled by the "WhiteSur" theme option; all rules are scoped to
+ * .cbw-whitesur so the default Windows-style look is unchanged.
+ * ========================================================================== */
+
+/* ---------- shared WhiteSur geometry ---------- */
+
+.cbw-whitesur.cbw-popup {
+  border-radius: 14px;
+}
+
+.cbw-whitesur .cbw-title {
+  font-weight: 700;
+}
+
+.cbw-whitesur .cbw-clear {
+  min-height: 1.3em;
+  padding: 3px 10px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font-size: 9pt;
+}
+
+.cbw-whitesur .cbw-item {
+  border-radius: 12px;
+}
+
+.cbw-whitesur .cbw-item-content {
+  border-radius: 10px;
+}
+
+.cbw-whitesur .cbw-image {
+  border-radius: 8px;
+}
+
+.cbw-whitesur .cbw-icon-btn {
+  border-radius: 8px;
+}
+
+.cbw-menu.cbw-whitesur {
+  border-radius: 14px;
+  border: none;
+  padding: 0;
+  min-width: 150px;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.cbw-whitesur .cbw-menu-item {
+  border-radius: 10px;
+}
+
+/* ---------- WhiteSur light ---------- */
+
+.cbw-popup.cbw-whitesur.cbw-light {
+  background-color: rgba(245, 245, 245, 0.96);
+  border: none;
+  box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.18);
+  color: #363636;
+}
+
+.cbw-whitesur.cbw-light .cbw-title { color: #363636; }
+
+.cbw-whitesur.cbw-light .cbw-clear {
+  background-color: #ffffff;
+  border-color: rgba(0, 0, 0, 0.12);
+  color: #424242;
+  box-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.03), 0 1px 2px 0 rgba(0, 0, 0, 0.01);
+}
+.cbw-whitesur.cbw-light .cbw-clear:hover {
+  background-color: #f6f6f6;
+  border-color: rgba(0, 0, 0, 0.12);
+  color: #242424;
+}
+
+.cbw-whitesur.cbw-light .cbw-item {
+  background-color: transparent;
+  border-color: transparent;
+}
+.cbw-whitesur.cbw-light .cbw-item:hover {
+  background-color: rgba(36, 36, 36, 0.10);
+  border-color: transparent;
+}
+.cbw-whitesur.cbw-light .cbw-item.selected {
+  background-color: rgba(36, 36, 36, 0.15);
+  border-color: transparent;
+}
+.cbw-whitesur.cbw-light .cbw-item.selected:hover { background-color: rgba(36, 36, 36, 0.20); }
+.cbw-whitesur.cbw-light .cbw-item.selected .cbw-text { color: #242424; }
+.cbw-whitesur.cbw-light .cbw-item.selected,
+.cbw-whitesur.cbw-dark .cbw-item.selected {
+  border-width: 1px;
+  padding: 2px 4px 2px 2px;
+}
+
+.cbw-whitesur.cbw-light .cbw-text { color: #363636; }
+.cbw-whitesur.cbw-light .cbw-empty-title { color: #363636; }
+.cbw-whitesur.cbw-light .cbw-empty-text { color: rgba(36, 36, 36, 0.55); }
+
+.cbw-menu.cbw-whitesur.cbw-light {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  color: #424242;
+}
+.cbw-whitesur.cbw-light .cbw-menu-item:hover {
+  background-color: rgba(36, 36, 36, 0.10);
+}
+
+.cbw-whitesur.cbw-light .cbw-pin.active { background-color: rgba(46, 124, 247, 0.12); }
+.cbw-whitesur.cbw-light .cbw-item.pinned { border-color: transparent; }
+.cbw-whitesur.cbw-light .cbw-item.pinned.selected { border-color: transparent; }
+
+/* ---------- WhiteSur dark ---------- */
+
+.cbw-popup.cbw-whitesur.cbw-dark {
+  background-color: rgba(36, 36, 36, 0.96);
+  border: 1px solid rgba(0, 0, 0, 0.75);
+  box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.18);
+  color: #dadada;
+}
+
+.cbw-whitesur.cbw-dark .cbw-title { color: #dadada; }
+
+.cbw-whitesur.cbw-dark .cbw-clear {
+  background-color: #656565;
+  border-color: rgba(0, 0, 0, 0.15);
+  color: #afafaf;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.10), 0 1px 1px 0 rgba(0, 0, 0, 0.03), 0 1px 2px 0 rgba(0, 0, 0, 0.01);
+}
+.cbw-whitesur.cbw-dark .cbw-clear:hover {
+  background-color: #757575;
+  border-color: rgba(0, 0, 0, 0.15);
+  color: #dedede;
+}
+
+.cbw-whitesur.cbw-dark .cbw-item {
+  background-color: transparent;
+  border-color: transparent;
+}
+.cbw-whitesur.cbw-dark .cbw-item:hover {
+  background-color: rgba(222, 222, 222, 0.10);
+  border-color: transparent;
+}
+.cbw-whitesur.cbw-dark .cbw-item.selected {
+  background-color: rgba(222, 222, 222, 0.15);
+  border-color: transparent;
+}
+.cbw-whitesur.cbw-dark .cbw-item.selected:hover { background-color: rgba(222, 222, 222, 0.20); }
+.cbw-whitesur.cbw-dark .cbw-item.selected .cbw-text { color: #dedede; }
+
+.cbw-whitesur.cbw-dark .cbw-text { color: #dadada; }
+.cbw-whitesur.cbw-dark .cbw-empty-title { color: #dadada; }
+.cbw-whitesur.cbw-dark .cbw-empty-text { color: rgba(222, 222, 222, 0.55); }
+
+.cbw-menu.cbw-whitesur.cbw-dark {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  color: #afafaf;
+}
+.cbw-whitesur.cbw-dark .cbw-menu-item:hover {
+  background-color: rgba(222, 222, 222, 0.10);
+}
+
+.cbw-whitesur.cbw-dark .cbw-pin.active { background-color: rgba(46, 124, 247, 0.22); }
+.cbw-whitesur.cbw-dark .cbw-item.pinned { border-color: transparent; }
+.cbw-whitesur.cbw-dark .cbw-item.pinned.selected { border-color: transparent; }
+
+/* ---------- WhiteSur Delete button ---------- */
+
+.cbw-menu.cbw-whitesur .cbw-menu-item.cbw-danger {
+  background-color: #ED5F5D;
+  border: 1px solid #ea4441;
+  border-radius: 6px;
+  color: #ffffff;
+  box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.18);
+}
+.cbw-menu.cbw-whitesur .cbw-menu-item.cbw-danger:hover {
+  background-color: #f07674;
+  border-color: #ec5a58;
+  color: #ffffff;
+}
+.cbw-menu.cbw-whitesur .cbw-menu-item.cbw-danger StLabel { font-weight: 700; }
+
+/* ---------- WhiteSur confirm dialog ---------- */
+
+.cbw-confirm-overlay.cbw-whitesur { border-radius: 14px; }
+.cbw-confirm-overlay.cbw-whitesur.cbw-light { background-color: rgba(245, 245, 245, 0.75); }
+.cbw-confirm-overlay.cbw-whitesur.cbw-dark { background-color: rgba(36, 36, 36, 0.75); }
+
+.cbw-confirm.cbw-whitesur {
+  border-radius: 12px;
+  border-width: 1px;
+  padding: 24px 20px 20px 20px;
+  spacing: 12px;
+  min-width: 330px;
+}
+.cbw-confirm.cbw-whitesur.cbw-light {
+  background-color: rgba(245, 245, 245, 0.96);
+  border: none;
+  box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.18);
+  color: #363636;
+}
+.cbw-confirm.cbw-whitesur.cbw-dark {
+  background-color: rgba(36, 36, 36, 0.96);
+  border-color: rgba(0, 0, 0, 0.75);
+  box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.18);
+  color: #dadada;
+}
+
+.cbw-whitesur .cbw-confirm-title {
+  width: 330px;
+  font-weight: bold;
+  font-size: 12pt;
+  text-align: center;
+}
+.cbw-whitesur.cbw-light .cbw-confirm-title { color: #242424; }
+.cbw-whitesur.cbw-dark .cbw-confirm-title { color: #dedede; }
+
+.cbw-whitesur .cbw-confirm-text {
+  width: 330px;
+  font-size: 10pt;
+  text-align: center;
+}
+.cbw-whitesur.cbw-light .cbw-confirm-text { color: #363636; }
+.cbw-whitesur.cbw-dark .cbw-confirm-text { color: #dadada; }
+
+.cbw-whitesur .cbw-confirm-buttons {
+  spacing: 10px;
+  padding-top: 10px;
+  width: 330px;
+}
+.cbw-whitesur .cbw-confirm-btn {
+  min-width: 150px;
+  min-height: 1.6em;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border-width: 1px;
+  font-size: 10pt;
+  text-align: center;
+}
+.cbw-whitesur.cbw-light .cbw-confirm-btn {
+  background-color: #ffffff;
+  border-color: rgba(0, 0, 0, 0.12);
+  color: #424242;
+}
+.cbw-whitesur.cbw-light .cbw-confirm-btn:hover { background-color: #f6f6f6; color: #242424; }
+.cbw-whitesur.cbw-dark .cbw-confirm-btn {
+  background-color: #3a3a3a;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #dadada;
+}
+.cbw-whitesur.cbw-dark .cbw-confirm-btn:hover { background-color: #444444; }
+
+.cbw-whitesur.cbw-light .cbw-confirm-btn.cbw-confirm-danger {
+  background-color: #ED5F5D;
+  border-color: #ea4441;
+  color: #ffffff;
+}
+.cbw-whitesur.cbw-light .cbw-confirm-btn.cbw-confirm-danger:hover { background-color: #f07674; }
+.cbw-whitesur.cbw-dark .cbw-confirm-btn.cbw-confirm-danger {
+  background-color: #ED5F5D;
+  border-color: #ea4441;
+  color: #ffffff;
+}
+.cbw-whitesur.cbw-dark .cbw-confirm-btn.cbw-confirm-danger:hover { background-color: #f07674; }
+.cbw-whitesur .cbw-confirm-btn.cbw-confirm-danger StLabel { font-weight: 700; }
+
+/* ---------- WhiteSur thin scrollbar (matches WhiteSur GTK/Nautilus) ---------- */
+
+.cbw-whitesur .cbw-scroll StScrollBar {
+  padding: 0;
+  margin: 3px;
+  min-width: 4px;
+  min-height: 4px;
+}
+.cbw-whitesur .cbw-scroll StScrollBar StBin#trough {
+  min-width: 4px;
+  background-color: transparent;
+  border: none;
+}
+/* GNOME 50 exposes the scroll handle as the .vhandle class on a StWidget. */
+.cbw-whitesur .cbw-scroll StScrollBar > .vhandle {
+  border: none;
+  border-radius: 12px;
+  background-color: rgba(99, 99, 99, 0.4);
+}
+.cbw-whitesur .cbw-scroll StScrollBar > .vhandle:hover {
+  background-color: #a1a1a1;
+}
+.cbw-whitesur .cbw-scroll StScrollBar > .vhandle:active {
+  background-color: #8c8c8c;
+}
+.cbw-whitesur.cbw-dark .cbw-scroll StScrollBar > .vhandle {
+  background-color: rgba(170, 170, 170, 0.4);
+}
+.cbw-whitesur.cbw-dark .cbw-scroll StScrollBar > .vhandle:hover {
+  background-color: #777777;
+}
+.cbw-whitesur.cbw-dark .cbw-scroll StScrollBar > .vhandle:active {
+  background-color: #888888;
+}
