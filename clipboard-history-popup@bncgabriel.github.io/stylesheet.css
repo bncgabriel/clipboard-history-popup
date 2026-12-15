@@ -498,34 +498,40 @@
 .cbw-whitesur.cbw-dark .cbw-confirm-btn.cbw-confirm-danger:hover { background-color: #f07674; }
 .cbw-whitesur .cbw-confirm-btn.cbw-confirm-danger StLabel { font-weight: 700; }
 
-/* ---------- WhiteSur thin scrollbar ---------- */
+/* ---------- WhiteSur thin scrollbar (matches WhiteSur GTK/Nautilus) ---------- */
 
 .cbw-whitesur .cbw-scroll StScrollBar {
   padding: 0;
-  margin: 2px 0 2px 4px;
-  min-width: 5px;
-  min-height: 5px;
+  margin: 3px;
+  min-width: 4px;
+  min-height: 4px;
 }
 .cbw-whitesur .cbw-scroll StScrollBar StBin#trough {
-  min-width: 5px;
+  min-width: 4px;
   background-color: transparent;
-  border-radius: 9999px;
+  border: none;
 }
 .cbw-whitesur .cbw-scroll StScrollBar StButton#vhandle {
-  min-width: 5px;
-  border-radius: 9999px;
+  min-width: 4px;
+  min-height: 40px;
+  border-radius: 12px;
   border: none;
-  background-color: rgba(0, 0, 0, 0.22);
+  background-color: rgba(99, 99, 99, 0.4);
 }
 .cbw-whitesur .cbw-scroll StScrollBar StButton#vhandle:hover {
-  background-color: rgba(0, 0, 0, 0.38);
+  min-width: 6px;
+  background-color: #a1a1a1;
 }
 .cbw-whitesur .cbw-scroll StScrollBar StButton#vhandle:active {
-  background-color: #2E7CF7;
+  background-color: #8c8c8c;
 }
 .cbw-whitesur.cbw-dark .cbw-scroll StScrollBar StButton#vhandle {
-  background-color: rgba(255, 255, 255, 0.28);
+  background-color: rgba(170, 170, 170, 0.4);
 }
 .cbw-whitesur.cbw-dark .cbw-scroll StScrollBar StButton#vhandle:hover {
-  background-color: rgba(255, 255, 255, 0.45);
+  min-width: 6px;
+  background-color: #777777;
+}
+.cbw-whitesur.cbw-dark .cbw-scroll StScrollBar StButton#vhandle:active {
+  background-color: #888888;
 }
