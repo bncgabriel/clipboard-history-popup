@@ -25,6 +25,7 @@ export default class ClipboardHistoryPopupPreferences extends ExtensionPreferenc
 
         page.add(this._buildShortcutGroup(window, settings));
         page.add(this._buildAppearanceGroup(window, settings));
+        page.add(this._buildStyleGroup(window, settings));
         page.add(this._buildHistoryGroup(settings));
     }
 
@@ -172,6 +173,38 @@ export default class ClipboardHistoryPopupPreferences extends ExtensionPreferenc
                 settings.set_string('theme', value);
         });
         const changedId = settings.connect('changed::theme', sync);
+        window.connect('close-request', () => {
+            settings.disconnect(changedId);
+            return false;
+        });
+        group.add(row);
+        return group;
+    }
+
+    // ---------- style ----------
+
+    _buildStyleGroup(window, settings) {
+        const styles = [
+            ['default', _('Default')],
+            ['whitesur', _('WhiteSur')],
+        ];
+        const group = new Adw.PreferencesGroup({title: _('Style')});
+        const row = new Adw.ComboRow({
+            title: _('Preset'),
+            model: Gtk.StringList.new(styles.map(([, name]) => name)),
+        });
+        const sync = () => {
+            const idx = Math.max(0, styles.findIndex(([value]) => value === settings.get_string('style')));
+            if (row.selected !== idx)
+                row.selected = idx;
+        };
+        sync();
+        row.connect('notify::selected', () => {
+            const value = styles[row.selected]?.[0] ?? 'default';
+            if (settings.get_string('style') !== value)
+                settings.set_string('style', value);
+        });
+        const changedId = settings.connect('changed::style', sync);
         window.connect('close-request', () => {
             settings.disconnect(changedId);
             return false;

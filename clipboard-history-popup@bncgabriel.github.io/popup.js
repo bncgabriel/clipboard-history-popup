@@ -69,10 +69,11 @@ function clickable(params, onClick) {
 }
 
 export class ClipboardPopup {
-    constructor(store, {iconsDir, dark, keyboard = true, onPaste, onClosed}) {
+    constructor(store, {iconsDir, dark, whitesur = false, keyboard = true, onPaste, onClosed}) {
         this._store = store;
         this._iconsDir = iconsDir;
         this._dark = dark;
+        this._whitesur = whitesur;
         this._keyboard = keyboard;
         this._onPaste = onPaste;
         this._onClosed = onClosed;
@@ -95,6 +96,11 @@ export class ClipboardPopup {
         return new St.Icon({gicon: new Gio.FileIcon({file}), icon_size: size});
     }
 
+    _themeClass() {
+        const base = this._dark ? 'cbw-dark' : 'cbw-light';
+        return this._whitesur ? `${base} cbw-whitesur` : base;
+    }
+
     // ---------- building ----------
 
     _build() {
@@ -113,7 +119,7 @@ export class ClipboardPopup {
         this._backdrop.connect('key-press-event', (_a, event) => this._onKeyPress(event));
 
         this._popup = vbox({
-            style_class: `cbw-popup ${this._dark ? 'cbw-dark' : 'cbw-light'}`,
+            style_class: `cbw-popup ${this._themeClass()}`,
             reactive: true,
         });
         this._popup.connect('button-press-event', () => {
@@ -274,7 +280,7 @@ export class ClipboardPopup {
     _openMenu(item, anchorActor) {
         this._closeMenu();
         const menu = vbox({
-            style_class: `cbw-menu ${this._dark ? 'cbw-dark' : 'cbw-light'}`,
+            style_class: `cbw-menu ${this._themeClass()}`,
             reactive: true,
         });
         menu.connect('button-press-event', () => Clutter.EVENT_STOP);
@@ -325,7 +331,7 @@ export class ClipboardPopup {
         this._closeMenu();
         this._closeConfirm();
 
-        const theme = this._dark ? 'cbw-dark' : 'cbw-light';
+        const theme = this._themeClass();
         const overlay = new St.Widget({
             style_class: `cbw-confirm-overlay ${theme}`,
             reactive: true,
@@ -342,10 +348,16 @@ export class ClipboardPopup {
             x_align: Clutter.ActorAlign.CENTER,
             y_align: Clutter.ActorAlign.CENTER,
         });
-        dialog.add_child(new St.Label({text: _('Do you really want to delete this pinned item?'), style_class: 'cbw-confirm-title'}));
+        const center = this._whitesur ? {x_align: Clutter.ActorAlign.CENTER} : {};
+        dialog.add_child(new St.Label({
+            text: _('Do you really want to delete this pinned item?'),
+            style_class: 'cbw-confirm-title',
+            ...center,
+        }));
         const msg = new St.Label({
             text: _('This item is pinned and will no longer be\nkept after a restart.'),
             style_class: 'cbw-confirm-text',
+            ...center,
         });
         dialog.add_child(msg);
 
@@ -353,14 +365,19 @@ export class ClipboardPopup {
             this._closeConfirm();
             this._remove(item);
         };
-        const buttons = new St.BoxLayout({style_class: 'cbw-confirm-buttons', x_align: Clutter.ActorAlign.END});
+        const buttons = new St.BoxLayout({
+            style_class: 'cbw-confirm-buttons',
+            x_align: this._whitesur ? Clutter.ActorAlign.FILL : Clutter.ActorAlign.END,
+        });
         buttons.add_child(clickable({
             style_class: 'cbw-confirm-btn',
-            child: new St.Label({text: _('Cancel')}),
+            x_expand: this._whitesur,
+            child: new St.Label({text: _('Cancel'), ...center}),
         }, () => this._closeConfirm()));
         buttons.add_child(clickable({
             style_class: 'cbw-confirm-btn cbw-confirm-danger',
-            child: new St.Label({text: _('Delete')}),
+            x_expand: this._whitesur,
+            child: new St.Label({text: _('Delete'), ...center}),
         }, accept));
         dialog.add_child(buttons);
 

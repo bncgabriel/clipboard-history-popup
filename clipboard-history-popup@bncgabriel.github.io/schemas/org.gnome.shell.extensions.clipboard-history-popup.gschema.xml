@@ -20,6 +20,14 @@
       <default>'light'</default>
       <summary>Popup theme: light, dark or auto (follows the system style)</summary>
     </key>
+    <key name="style" type="s">
+      <choices>
+        <choice value="default"/>
+        <choice value="whitesur"/>
+      </choices>
+      <default>'default'</default>
+      <summary>Popup style preset</summary>
+    </key>
     <key name="keyboard-shortcuts" type="b">
       <default>true</default>
       <summary>Keyboard operations inside the popup (arrows, Enter, Delete, P)</summary>
