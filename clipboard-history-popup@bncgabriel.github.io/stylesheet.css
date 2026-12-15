@@ -503,36 +503,32 @@
 .cbw-whitesur .cbw-scroll StScrollBar {
   padding: 0;
   margin: 3px;
-  min-width: 8px;
-  min-height: 8px;
+  min-width: 4px;
+  min-height: 4px;
 }
 .cbw-whitesur .cbw-scroll StScrollBar StBin#trough {
-  min-width: 8px;
+  min-width: 4px;
   background-color: transparent;
   border: none;
 }
 /* GNOME 50 exposes the scroll handle as the .vhandle class on a StWidget. */
 .cbw-whitesur .cbw-scroll StScrollBar > .vhandle {
-  border: 2px solid transparent;
+  border: none;
   border-radius: 12px;
   background-color: rgba(99, 99, 99, 0.4);
 }
 .cbw-whitesur .cbw-scroll StScrollBar > .vhandle:hover {
-  border: 0 solid transparent;
   background-color: #a1a1a1;
 }
 .cbw-whitesur .cbw-scroll StScrollBar > .vhandle:active {
-  border: 0 solid transparent;
   background-color: #8c8c8c;
 }
 .cbw-whitesur.cbw-dark .cbw-scroll StScrollBar > .vhandle {
   background-color: rgba(170, 170, 170, 0.4);
 }
 .cbw-whitesur.cbw-dark .cbw-scroll StScrollBar > .vhandle:hover {
-  border: 0 solid transparent;
   background-color: #777777;
 }
 .cbw-whitesur.cbw-dark .cbw-scroll StScrollBar > .vhandle:active {
-  border: 0 solid transparent;
   background-color: #888888;
 }
