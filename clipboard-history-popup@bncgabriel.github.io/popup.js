@@ -80,6 +80,7 @@ export class ClipboardPopup {
         this._rowItems = [];
         this._selected = 0;
         this._menu = null;
+        this._menuAnchor = null;
         this._confirm = null;
         this._grab = null;
         this._closed = false;
@@ -216,6 +217,10 @@ export class ClipboardPopup {
             x_align: Clutter.ActorAlign.END,
             child: this._icon('more'),
         }, () => {
+            if (this._menu && this._menuAnchor === moreBtn) {
+                this._closeMenu();
+                return;
+            }
             this._select(index, false);
             this._openMenu(item, moreBtn);
         });
@@ -297,6 +302,7 @@ export class ClipboardPopup {
 
         this._backdrop.add_child(menu);
         this._menu = menu;
+        this._menuAnchor = anchorActor;
 
         const [ax, ay] = anchorActor.get_transformed_position();
         const [aw, ah] = anchorActor.get_transformed_size();
@@ -312,6 +318,7 @@ export class ClipboardPopup {
     _closeMenu() {
         this._menu?.destroy();
         this._menu = null;
+        this._menuAnchor = null;
     }
 
     // ---------- actions ----------
@@ -581,6 +588,7 @@ export class ClipboardPopup {
         this._backdrop?.destroy();
         this._backdrop = null;
         this._menu = null;
+        this._menuAnchor = null;
         this._confirm = null;
         this._onClosed?.();
     }
